@@ -1,0 +1,41 @@
+<html>
+
+<head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+    <meta content="utf-8" http-equiv="encoding">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Rocket Bumper Ball</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        canvas {
+            touch-action: none;
+        }
+    </style>
+    
+<script type="module">
+import init, * as bindings from '/rocket-bumper-ball-d618484debbd1807.js';
+
+const wasm = await init({ module_or_path: '/rocket-bumper-ball-f3b8f9ba932fc2fb_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    
+<link rel="modulepreload" href="/rocket-bumper-ball-d618484debbd1807.js" crossorigin="anonymous" integrity="sha384-QEwYhNmp+8UD+PM7Gphqpz3ZV97k771l6nHOov8eSwb26h8twna6tK6xC9gIbJr6"><link rel="preload" href="/rocket-bumper-ball-f3b8f9ba932fc2fb_bg.wasm" crossorigin="anonymous" integrity="sha384-AL9ttazFsx8e0EXuj5mQOZThD9sZazWkA+bKHwgIR/VRsZLxUrs0RW8+t0cNMS4m" as="fetch" type="application/wasm"></head>
+
+<body>
+</body>
+
+</html>
