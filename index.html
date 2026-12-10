@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <title>Rocket Bumper Ball</title>
     <style>
+        html,
         body {
+            height: 100%;
             margin: 0px;
             display: flex;
             overflow: hidden;
@@ -16,6 +18,7 @@
             touch-action: none;
         }
     </style>
+    <link data-trunk rel="rust" data-wasm-opt="z" />
     <link data-trunk rel="copy-dir" href="assets" />
     <link data-trunk rel="copy-file" href="CNAME" />
 </head>

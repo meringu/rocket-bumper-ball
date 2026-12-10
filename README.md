@@ -15,7 +15,7 @@ Check it out at https://rocket-bumper-ball.henare.dev
 
 Native hot reload:
 ```
-cargo watch -x run --features bevy/dynamic
+cargo watch -x run --features bevy/dynamic_linking
 ```
 
 Web hot reload:

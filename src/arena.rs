@@ -10,70 +10,23 @@ const RESTITUTION: f32 = 0.7;
 pub struct ArenaPlugin;
 
 impl Plugin for ArenaPlugin {
-    fn build(&self, app: &mut AppBuilder) {
-        app.add_startup_system(setup.system());
+    fn build(&self, app: &mut App) {
+        app.add_systems(Startup, setup);
     }
 }
 
 fn setup(mut commands: Commands) {
-    commands
-        .spawn_bundle(RigidBodyBundle {
-            position: Vec2::new(HALF_WIDTH + WALL_HALF_THICKNESS, 0.0).into(),
-            body_type: RigidBodyType::Static,
-            ..Default::default()
-        })
-        .insert_bundle(ColliderBundle {
-            shape: ColliderShape::cuboid(WALL_HALF_THICKNESS, HALF_HEIGHT),
-            material: ColliderMaterial {
-                restitution: RESTITUTION,
-                ..Default::default()
-            },
-            ..Default::default()
-        });
+    let side = Vec2::new(WALL_HALF_THICKNESS, HALF_HEIGHT);
+    let end = Vec2::new(HALF_WIDTH, WALL_HALF_THICKNESS);
+    let x = Vec2::X * (HALF_WIDTH + WALL_HALF_THICKNESS);
+    let y = Vec2::Y * (HALF_HEIGHT + WALL_HALF_THICKNESS);
 
-    commands
-        .spawn_bundle(RigidBodyBundle {
-            position: Vec2::new(-HALF_WIDTH - WALL_HALF_THICKNESS, 0.0).into(),
-            body_type: RigidBodyType::Static,
-
-            ..Default::default()
-        })
-        .insert_bundle(ColliderBundle {
-            shape: ColliderShape::cuboid(WALL_HALF_THICKNESS, HALF_HEIGHT),
-            material: ColliderMaterial {
-                restitution: RESTITUTION,
-                ..Default::default()
-            },
-            ..Default::default()
-        });
-
-    commands
-        .spawn_bundle(RigidBodyBundle {
-            position: Vec2::new(0.0, HALF_HEIGHT + WALL_HALF_THICKNESS).into(),
-            body_type: RigidBodyType::Static,
-            ..Default::default()
-        })
-        .insert_bundle(ColliderBundle {
-            shape: ColliderShape::cuboid(HALF_WIDTH, WALL_HALF_THICKNESS),
-            material: ColliderMaterial {
-                restitution: RESTITUTION,
-                ..Default::default()
-            },
-            ..Default::default()
-        });
-
-    commands
-        .spawn_bundle(RigidBodyBundle {
-            position: Vec2::new(0.0, -HALF_HEIGHT - WALL_HALF_THICKNESS).into(),
-            body_type: RigidBodyType::Static,
-            ..Default::default()
-        })
-        .insert_bundle(ColliderBundle {
-            shape: ColliderShape::cuboid(HALF_WIDTH, WALL_HALF_THICKNESS),
-            material: ColliderMaterial {
-                restitution: RESTITUTION,
-                ..Default::default()
-            },
-            ..Default::default()
-        });
+    for (position, half) in [(x, side), (-x, side), (y, end), (-y, end)] {
+        commands.spawn((
+            Transform::from_translation(position.extend(0.0)),
+            RigidBody::Fixed,
+            Collider::cuboid(half.x, half.y),
+            Restitution::coefficient(RESTITUTION),
+        ));
+    }
 }
